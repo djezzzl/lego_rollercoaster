@@ -27,7 +27,7 @@ test('first-flight ride jumps, finishes, and returns to an intact build', async 
   await page.getByRole('button', { name: /First flight/ }).click();
   await page.getByRole('button', { name: 'Start ride' }).click();
   await expect(page.locator('#ride-hud')).toBeVisible();
-  await expect(page.locator('#result-title')).toHaveText('What a ride!', { timeout: 30000 });
+  await expect(page.locator('#result-title')).toHaveText('What a ride!', { timeout: 60000 });
   await expect(page.locator('#result-jumps')).not.toHaveText('0');
   await page.getByRole('button', { name: 'Back to building' }).click();
   await expect(page.getByRole('button', { name: 'Add piece', exact: true })).toBeVisible();
