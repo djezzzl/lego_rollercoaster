@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f4ec">
+    <meta name="description" content="A little imagination. A lot of whoosh. Build a colorful brick rollercoaster, choose your car, and take your wildest ideas for a ride.">
+    <title>Brick Coaster — A playground for big ideas</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon.svg">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Brick Coaster home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>BRICK<span class="brand-second">COASTER<span class="brand-dot">.</span></span></span>
+        </a>
+        <div class="topline">A playground for big ideas<span>BUILD IT. RIDE IT. DREAM BIGGER.</span></div>
+        <div class="header-actions">
+          <span id="save-status" class="save-status"><i></i> Saved on this device</span>
+          <button id="sound" class="icon-button" aria-label="Turn sound on" title="Sound">♪</button>
+          <button id="help" class="icon-button help-button" aria-label="Help" title="How to play">?</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="viewport" aria-label="3D rollercoaster building table">
+          <div id="loading"><span class="loader-brick"></span>Unpacking the bricks…</div>
+          <div class="scene-heading"><span class="eyebrow"><i></i> YOUR IMAGINATION, UNDER CONSTRUCTION</span><h1>Small bricks.<br>Big adventures.</h1><p id="scene-subtitle">Let’s make something that goes <em>whoooosh.</em></p></div>
+          <div class="scene-corner"><span class="live-dot"></span><span id="mode-label">BUILD MODE</span></div>
+          <div id="build-tip" class="build-tip"><span class="tip-icon">✦</span><span>Pick a piece. Snap it on.<br><strong>See where your imagination goes.</strong></span></div>
+          <div class="camera-controls">
+            <button id="zoom-in" class="icon-button" aria-label="Zoom in">+</button>
+            <button id="zoom-out" class="icon-button" aria-label="Zoom out">−</button>
+            <span></span>
+            <button id="fit" class="icon-button" aria-label="Fit whole track" title="Fit whole track">⌖</button>
+            <button id="rotate" class="icon-button" aria-label="Rotate view" title="Rotate view">↻</button>
+          </div>
+          <span class="camera-hint">Drag to look around · Pinch to zoom</span>
+          <div id="ride-hud" hidden>
+            <div class="ride-meter"><span>SPEED</span><strong id="ride-speed">0</strong><small>studs / sec</small></div>
+            <div class="ride-meter"><span>AIRTIME</span><strong id="ride-air">0.0<small>s</small></strong><small id="ride-event">Let’s roll!</small></div>
+            <div class="ride-progress"><i id="progress"></i></div>
+            <div class="ride-buttons"><button id="follow" class="soft-button" aria-pressed="false">Follow car</button><button id="pause" class="soft-button" aria-label="Pause ride">Pause</button><button id="stop" class="soft-button" aria-label="Stop ride">Back to build</button></div>
+          </div>
+          <div id="toast" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside id="workshop" class="workshop">
+          <div class="workshop-title"><span class="eyebrow">THE WORKSHOP</span><span class="tiny-bricks" aria-hidden="true">▰ ▰ ▰</span></div>
+          <h2>Make it your own<span>.</span></h2>
+          <p class="muted intro">A few bricks. Endless possibilities.</p>
+          <button id="presets" class="starter-button"><span class="starter-symbol">▧</span><span>Starter tracks<small>A little inspiration to get rolling</small></span><b>↗</b></button>
+          <div class="section-label"><span>01</span> CHOOSE YOUR PIECE</div>
+          <div id="parts" class="parts"></div>
+          <div id="part-description" class="part-description">Keep it cruising</div>
+          <div class="section-label color-label"><span>02</span> A SPLASH OF COLOR</div>
+          <div id="colors" class="colors"></div>
+          <button id="add-piece" class="add-button" aria-label="Add piece"><span>+</span> Snap it on <kbd>↵</kbd></button>
+          <div class="build-actions">
+            <button id="undo" aria-label="Undo" title="Undo">↶ <span>Undo</span></button>
+            <button id="redo" aria-label="Redo" title="Redo">↷ <span>Redo</span></button>
+            <button id="clear" aria-label="Clear track" title="Clear track">⌫ <span>Clear</span></button>
+          </div>
+          <div class="workshop-footer"><span class="little-star">✳</span> No wrong turns.<br>Just new adventures.</div>
+        </aside>
+
+        <footer id="garage" class="garage">
+          <button id="choose-car" class="car-picker" aria-label="Choose car">
+            <span id="car-thumbnail" aria-hidden="true"></span>
+            <span><span class="eyebrow">YOUR RIDE</span><strong id="car-name">Comet</strong><small id="car-tag">The all-round adventurer</small></span><span class="picker-arrow">⌄</span>
+          </button>
+          <div class="track-stats">
+            <div><strong id="piece-count">10</strong><span>PIECES</span></div>
+            <div><strong id="track-length">48<small>m</small></strong><span>OF ADVENTURE</span></div>
+            <div><strong id="track-height">3.2<small>m</small></strong><span>SKY HIGH</span></div>
+          </div>
+          <div class="launch-area">
+            <div class="launch-setting"><label for="launch">LAUNCH POWER</label><input id="launch" type="range" min="0.75" max="1.35" value="1" step="0.05"><span id="launch-label">Just right</span></div>
+            <button id="start" class="start-button" aria-label="Start ride"><span class="play-icon"></span> Let’s ride! <span class="start-arrow">↗</span></button>
+          </div>
+        </footer>
+      </main>
+      <div id="modal-backdrop" class="modal-backdrop" hidden>
+        <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+          <button id="close-modal" class="icon-button modal-close" aria-label="Close dialog">×</button>
+          <span id="modal-eyebrow" class="eyebrow"></span><h2 id="modal-title"></h2>
+          <div id="modal-content"></div>
+        </section>
+      </div>
+      <div id="result" class="result-backdrop" hidden>
+        <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <span id="result-icon" class="result-icon">✦</span>
+          <span class="eyebrow" id="result-eyebrow">LITTLE CAR. BIG ADVENTURE.</span>
+          <h2 id="result-title"></h2><p id="result-reason"></p>
+          <div class="result-stats"><div><strong id="result-time">0</strong><span>SECONDS</span></div><div><strong id="result-jumps">0</strong><span>JUMPS LANDED</span></div><div><strong id="result-air">0</strong><span>AIRTIME</span></div></div>
+          <button id="ride-again" class="start-button">One more ride!</button>
+          <button id="back-build" class="text-button">Back to building</button>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
